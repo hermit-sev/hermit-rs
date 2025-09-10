@@ -1,6 +1,6 @@
 use core::alloc::Layout;
 use core::ptr::NonNull;
-use std::mem::MaybeUninit;
+use core::mem::MaybeUninit;
 
 use generic_once_cell::Lazy;
 use spinning_top::RawSpinlock;

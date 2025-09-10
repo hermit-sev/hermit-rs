@@ -796,6 +796,10 @@ extern "C" {
 	#[link_name = "sys_dup"]
 	pub fn dup(fd: i32) -> i32;
 
+	/// duplicate an existing file descriptor
+	#[link_name = "sys_dup2"]
+	pub fn dup2(fd: i32) -> i32;
+
 	#[link_name = "sys_getpeername"]
 	pub fn getpeername(s: i32, name: *mut sockaddr, namelen: *mut socklen_t) -> i32;
 
@@ -893,6 +897,47 @@ extern "C" {
 		hints: *const addrinfo,
 		res: *mut *mut addrinfo,
 	) -> i32;
+
+	#[link_name = "sys_ftruncate"]
+	pub fn ftruncate(
+		fd: i32,
+		size: usize
+	) -> i32;
+
+	#[link_name = "sys_truncate"]
+	pub fn truncate(
+		name: *const c_char,
+		size: usize
+	) -> i32;
+
+	#[link_name = "sys_umask"]
+	pub fn umask(
+		umask: u32
+	) -> i32;
+
+	#[link_name = "sys_access"]
+	pub fn access(
+		name: *const c_char, flags: i32
+	) -> i32;
+
+	#[link_name = "sys_faccessat"]
+	pub fn faccessat(
+		dir_fd: i32, name: *const c_char, mode: i32, flags: i32,
+	) -> i32;
+
+	#[link_name = "sys_fchmod"]
+	pub fn fchmod(
+		dir_fd: i32, mode: u32,
+	) -> i32;
+
+	#[link_name = "sys_gettimeofday"]
+	pub fn gettimeofday(tp: *mut timeval, tz: usize) -> i32;
+
+	#[link_name = "sys_getcwd"]
+	pub fn getcwd(buf: *mut c_char, size: usize) -> i32;
+
+	#[link_name = "sys_chdir"]
+	pub fn chdir(path: *mut c_char) -> i32;
 
 	fn sys_get_priority() -> u8;
 	fn sys_set_priority(tid: Tid, prio: u8);
