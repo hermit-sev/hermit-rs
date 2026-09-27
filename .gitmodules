@@ -1,4 +1,4 @@
 [submodule "kernel"]
 	path = kernel
-	url = git@github.com:zyuiop/hermit-kernel.git
+	url = git@github.com:hermit-sev/hermit-kernel.git
 	branch = sept2026-rebase
