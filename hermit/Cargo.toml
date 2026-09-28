@@ -111,6 +111,7 @@ mmap = []
 nostd = []
 trace = []
 vsock = []
+linux-boot = []
 
 [build-dependencies]
 cc = "1"
