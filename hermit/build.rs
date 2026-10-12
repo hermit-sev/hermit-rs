@@ -97,7 +97,7 @@ impl KernelSrc {
 
 		forward_features(&mut cargo);
 
-		println!("cargo:warning=$ {cargo:?}");
+		// println!("cargo:warning=$ {cargo:?}");
 		let status = cargo.status().expect("failed to start kernel build");
 		assert!(status.success());
 
